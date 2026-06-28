@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
+/* ── Lake Finance Design Tokens ─────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --ink-900: #0c1512;
+  --ink-700: #243029;
+  --ink-400: #7c887f;
+  --ink-300: #a7b0a8;
+  --ink-100: #e6e9e4;
+  --ink-50:  #f4f5f1;
+  --paper:   #fbfbf7;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --lake-900: #06322b;
+  --lake-700: #0a4d43;
+  --lake-600: #0c6052;
+  --lake-500: #12806c;
+  --lake-300: #7cc9b6;
+  --lake-50:  #edf7f3;
+
+  --coral-700: #c5371f;
+  --coral-500: #ff5a3c;
+  --coral-400: #ff7a60;
+  --coral-200: #ffc4b6;
+  --coral-100: #ffe3dc;
+
+  /* Semantic — light */
+  --bg-app: var(--paper);
+  --surface-card: #ffffff;
+  --surface-sunken: var(--ink-50);
+  --surface-chip: var(--lake-50);
+  --surface-selected-bg: #fff6f3;
+  --surface-selected-border: var(--coral-500);
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-400);
+  --text-faint: var(--ink-300);
+  --border-subtle: rgba(12, 21, 18, 0.06);
+  --border-default: rgba(12, 21, 18, 0.11);
+  --brand: var(--lake-700);
+  --brand-hover: var(--lake-600);
+  --brand-light: var(--lake-50);
+  --accent: var(--coral-500);
+  --accent-light: var(--coral-100);
+  --toggle-on: var(--lake-700);
+  --toggle-off: rgba(12, 21, 18, 0.14);
+  --bar-bg: rgba(12, 21, 18, 0.06);
+  --progress-bg: rgba(12, 21, 18, 0.1);
+  --income-amount-color: var(--ink-900);
+
+  --grad-onboarding: linear-gradient(162deg, #0c6052, #06322b);
+  --grad-dusk: linear-gradient(145deg, #12806c 0%, #0a4d43 60%, #06322b 100%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-app: #151d19;
+    --surface-card: rgba(255, 255, 255, 0.05);
+    --surface-sunken: rgba(255, 255, 255, 0.03);
+    --surface-chip: rgba(124, 201, 182, 0.14);
+    --surface-selected-bg: rgba(255, 122, 96, 0.08);
+    --surface-selected-border: var(--coral-400);
+    --text-strong: #e9ede8;
+    --text-body: #e9ede8;
+    --text-muted: #8a948e;
+    --text-faint: #5d6661;
+    --border-subtle: rgba(237, 241, 236, 0.06);
+    --border-default: rgba(237, 241, 236, 0.15);
+    --brand: var(--lake-300);
+    --brand-hover: #9ed8c8;
+    --brand-light: rgba(124, 201, 182, 0.14);
+    --accent: var(--coral-400);
+    --accent-light: rgba(255, 122, 96, 0.12);
+    --toggle-on: var(--lake-300);
+    --toggle-off: rgba(237, 241, 236, 0.16);
+    --bar-bg: rgba(237, 241, 236, 0.08);
+    --progress-bg: rgba(237, 241, 236, 0.13);
+    --income-amount-color: #e9ede8;
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-newsreader);
+  --font-mono: var(--font-ibm-mono);
+  --color-bg-app: var(--bg-app);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-text-strong: var(--text-strong);
+  --color-text-muted: var(--text-muted);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-body);
+  font-family: var(--font-hanken), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(124, 201, 182, 0.35);
 }
